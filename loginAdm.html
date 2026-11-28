@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Doutora</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link href="css/loginAdm.css" rel="stylesheet">
+<script src="js/scriptAdm.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height='0' style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 90">
+    <path d="M60 78C20 52 22 20 44 20c8 0 13 5 16 10 3-5 8-10 16-10 22 0 24 32-16 58z" fill="none" stroke="#2fc1b0" stroke-width="4"/>
+    <circle cx="46" cy="38" r="7" fill="#f06bb8"/><path d="M40 72V50h12v22z" fill="#f06bb8"/>
+  </symbol>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<section id="login">
+  <aside class="lateral">
+    <img class="logo" src="img/logo.png" alt="Dra. Rosilene Cardozo - Médica Veterinária">
+    <div class="divisor" aria-hidden="true">♡</div>
+    <h2>Bem-vindo(a) de volta!</h2>
+    <p>Faça login para obter uma melhor experiência</p>
+    <img class="pets" src="img/pets.png" alt="Cachorro com um gato na cabeça" onerror="this.style.display='none'">
+  </aside>
+  <div class="login-corpo">
+    <h1>Entrar</h1>
+    <p class="sub">Preencha seus dados para efetuar o login</p>
+    <form id="formLogin" novalidate>
+      <label for="email">E-mail</label>
+      <div class="campo"><input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="email"><div class="msg-erro" id="erroEmail"></div></div>
+      <label for="senha">Senha</label>
+      <div class="campo"><input id="senha" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+        <button type="button" class="olho" id="olho" aria-label="Mostrar senha">👁</button><div class="msg-erro" id="erroSenha"></div></div>
+      <a href="#" class="esqueceu" id="esqueceu">Esqueceu sua senha?</a>
+      <label class="manter"><input type="checkbox"> Mantenha-me conectado</label>
+      <button class="btn rosa bloco" type="submit">Entrar</button>
+      <a href="index2.html" style="display:block;text-align:center;margin-top:14px;font-size:.7rem;color:var(--teal2)">← Voltar ao site</a>
+    </form>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app" class="oculto">
+  <aside class="menu">
+    <img class="logo" src="img/logo.png" alt="Dra. Rosilene Cardozo - Médica Veterinária">
+    <nav>
+      <button data-view="agenda" class="ativo">Agendamentos</button>
+      <button data-view="posts">Publicações</button>
+      <button data-view="sobre">Sobre Mim</button>
+    </nav>
+    <div class="rodape"><span>doutora@clinica.com</span><button id="sair">Sair</button></div>
+  </aside>
+
+  <main>
+    <!-- Agendamentos -->
+    <section id="v-agenda">
+      <h1>Agendamentos</h1>
+      <div class="barra">
+        <input id="fBusca" type="search" placeholder="Buscar paciente">
+        <input id="fData" type="date" aria-label="Filtrar por data">
+        <select id="fStatus" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Pendente</option><option>Confirmado</option><option>Cancelado</option></select>
+        <button class="btn" id="novoAg">Agendamento +</button>
+      </div>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Paciente</th><th>Data</th><th>Horário</th><th>Serviço</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tbAgenda"></tbody></table></div>
+    </section>
+
+    <!-- Publicações -->
+    <section id="v-posts" class="oculto">
+      <h1>Publicações (blog)</h1>
+      <div class="barra">
+        <input id="pBusca" type="search" placeholder="Buscar publicação">
+        <select id="pStatus" aria-label="Filtrar por status"><option value="">Todas</option><option>Publicado</option><option>Rascunho</option></select>
+        <button class="btn" id="novoPost">+ Novo post</button>
+      </div>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Título</th><th>Categoria</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tbPosts"></tbody></table></div>
+    </section>
+
+    <!-- Novo post -->
+    <section id="v-novopost" class="oculto">
+      <h1 id="tituloPost">Novo post</h1>
+      <form class="form" id="formPost" novalidate>
+        <div><label for="pTitulo">Título *</label><input id="pTitulo" placeholder="Título da publicação"><div class="msg-erro"></div></div>
+        <div><label for="pResumo">Resumo</label><textarea id="pResumo" style="min-height:60px" placeholder="Uma frase sobre o post"></textarea></div>
+        <div class="linha">
+          <div><label for="pData">Data de publicação</label><input id="pData" type="date"></div>
+          <div><label for="pCat">Categoria</label><select id="pCat"><option>Saúde</option><option>Prevenção</option><option>Cuidados</option><option>Novidades</option></select></div>
+        </div>
+        <div><label for="pTexto">Conteúdo *</label><textarea id="pTexto" placeholder="Escreva o conteúdo..."></textarea><div class="msg-erro"></div></div>
+        <div><label>Imagem de capa</label>
+          <label class="upload" for="pImg">Clique para escolher uma imagem<img id="prevPost" class="oculto" alt="Prévia"></label>
+          <input id="pImg" type="file" accept="image/*" class="oculto"></div>
+        <div class="acoes">
+          <button type="button" class="btn claro" id="cancelaPost">Cancelar</button>
+          <button type="button" class="btn claro" id="rascunho">Salvar rascunho</button>
+          <button type="submit" class="btn">Publicar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sobre mim -->
+    <section id="v-sobre" class="oculto">
+      <h1>Sobre Mim</h1>
+      <p class="desc">Veja e edite as informações que aparecem no seu perfil público.</p>
+      <form class="form" id="formSobre">
+        <div><label for="sTitulo">Título da seção</label><input id="sTitulo"></div>
+        <div><label for="sIntro">Apresentação</label><textarea id="sIntro"></textarea></div>
+        <div class="linha">
+          <div><label for="sForm">Formação</label><input id="sForm"></div>
+          <div><label for="sEsp">Especialização</label><input id="sEsp"></div>
+        </div>
+        <div class="linha">
+          <div><label for="sTel">Telefone</label><input id="sTel" type="tel"></div>
+          <div><label for="sMail">E-mail</label><input id="sMail" type="email"></div>
+        </div>
+        <div><label for="sEnd">Endereço de atendimento</label><input id="sEnd"></div>
+        <div><label>Foto de perfil</label>
+          <label class="upload" for="sImg">Clique para escolher uma foto<img id="prevSobre" class="oculto" alt="Prévia"></label>
+          <input id="sImg" type="file" accept="image/*" class="oculto"></div>
+        <div class="acoes"><button type="reset" class="btn claro" id="desfazSobre">Desfazer</button><button type="submit" class="btn">Salvar alterações</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Modal de agendamento -->
+<dialog id="modalAg">
+  <h2>Novo agendamento</h2>
+  <form class="form" id="formAg" method="dialog" novalidate>
+    <div><label for="aNome">Paciente *</label><input id="aNome"><div class="msg-erro"></div></div>
+    <div class="linha"><div><label for="aData">Data *</label><input id="aData" type="date"></div><div><label for="aHora">Horário *</label><input id="aHora" type="time"></div></div>
+    <div><label for="aServ">Serviço</label><select id="aServ"><option>Consulta</option><option>Retorno</option><option>Exame</option><option>Vacina</option></select></div>
+    <div class="acoes"><button type="button" class="btn claro" id="fechaAg">Cancelar</button><button type="submit" class="btn">Agendar</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+</body>
+</html>
