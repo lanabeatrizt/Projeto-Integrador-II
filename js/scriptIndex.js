@@ -164,6 +164,18 @@ $('#formAgenda').addEventListener('submit', e => {
   e.target.reset();
 });
 
+// Link "Esqueceu sua senha?" no login do cliente
+$('#lEsqueceu').addEventListener('click', e => {
+  e.preventDefault();
+  if (!emailOk($('#lMail').value)) {
+    erro($('#lMail'), 'Digite seu e-mail acima para recuperar a senha.');
+    $('#lMail').focus();
+    return;
+  }
+  erro($('#lMail'), '');
+  aviso('Enviamos um link de recuperação para ' + $('#lMail').value.trim());
+});
+
 // Envio do formulário de LOGIN
 $('#formLogin').addEventListener('submit', e => {
   e.preventDefault();

@@ -764,6 +764,18 @@
      min-height: .9em
    }
 
+   .esqueceu {
+     display: block;
+     text-align: right;
+     font-size: .7rem;
+     color: var(--teal-t);
+     margin-top: -6px;
+   }
+
+   .esqueceu:hover {
+     text-decoration: underline;
+   }
+
    .ag-topo {
      display: flex;
      justify-content: center;

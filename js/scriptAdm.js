@@ -55,7 +55,7 @@ $('#formLogin').addEventListener('submit', e => {
   $('#login').classList.add('oculto'); $('#app').classList.remove('oculto');
   ir('agenda'); renderAgenda(); aviso('Login realizado com sucesso!');
 });
-$('#sair').addEventListener('click', () => { location.href = 'index2.html'; });
+$('#sair').addEventListener('click', () => { location.href = 'index.html'; });
 
 
 /* ---------- Agendamentos ---------- */
